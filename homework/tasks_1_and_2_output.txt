@@ -1,0 +1,270 @@
+==========================================================================================================
+///////////////////////////// TASK 1: ////////////////////////////////////////////////////////////////////
+==========================================================================================================
+
+(base) coolziom2@Mateuszs-MacBook-Pro-2 homework % python task_2.py
+Loading dataset …
+  Loaded  : 541,909 rows × 8 columns
+  Columns : ['InvoiceNo', 'StockCode', 'Description', 'Quantity', 'InvoiceDate', 'UnitPrice', 'CustomerID', 'Country']
+
+───────────────────────────────────────────────────────
+  BASIC INSPECTION
+───────────────────────────────────────────────────────
+<class 'pandas.core.frame.DataFrame'>
+RangeIndex: 541909 entries, 0 to 541908
+Data columns (total 8 columns):
+ #   Column       Non-Null Count   Dtype         
+---  ------       --------------   -----         
+ 0   InvoiceNo    541909 non-null  object        
+ 1   StockCode    541909 non-null  object        
+ 2   Description  540455 non-null  object        
+ 3   Quantity     541909 non-null  int64         
+ 4   InvoiceDate  541909 non-null  datetime64[ns]
+ 5   UnitPrice    541909 non-null  float64       
+ 6   CustomerID   406829 non-null  float64       
+ 7   Country      541909 non-null  object        
+dtypes: datetime64[ns](1), float64(2), int64(1), object(4)
+memory usage: 33.1+ MB
+None
+
+Descriptive statistics:
+            Quantity                    InvoiceDate      UnitPrice     CustomerID
+count  541909.000000                         541909  541909.000000  406829.000000
+mean        9.552250  2011-07-04 13:34:57.156386048       4.611114   15287.690570
+min    -80995.000000            2010-12-01 08:26:00  -11062.060000   12346.000000
+25%         1.000000            2011-03-28 11:34:00       1.250000   13953.000000
+50%         3.000000            2011-07-19 17:17:00       2.080000   15152.000000
+75%        10.000000            2011-10-19 11:27:00       4.130000   16791.000000
+max     80995.000000            2011-12-09 12:50:00   38970.000000   18287.000000
+std       218.081158                            NaN      96.759853    1713.600303
+
+First 5 rows:
+  InvoiceNo StockCode                          Description  Quantity         InvoiceDate  UnitPrice  CustomerID         Country
+0    536365    85123A   WHITE HANGING HEART T-LIGHT HOLDER         6 2010-12-01 08:26:00       2.55     17850.0  United Kingdom
+1    536365     71053                  WHITE METAL LANTERN         6 2010-12-01 08:26:00       3.39     17850.0  United Kingdom
+2    536365    84406B       CREAM CUPID HEARTS COAT HANGER         8 2010-12-01 08:26:00       2.75     17850.0  United Kingdom
+3    536365    84029G  KNITTED UNION FLAG HOT WATER BOTTLE         6 2010-12-01 08:26:00       3.39     17850.0  United Kingdom
+4    536365    84029E       RED WOOLLY HOTTIE WHITE HEART.         6 2010-12-01 08:26:00       3.39     17850.0  United Kingdom
+
+=======================================================
+  FULL KPI REPORT — ONLINE RETAIL DATASET
+=======================================================
+
+=======================================================
+  KPI 1 — COMPLETENESS
+=======================================================
+  Total cells          : 4,335,272
+  Missing cells        : 136,534
+  Overall completeness : 96.8506%
+
+  Column                Missing    Missing%  Status
+  ----------------------------------------------------
+  InvoiceNo                   0       0.00%  ✓ OK
+  StockCode                   0       0.00%  ✓ OK
+  Description             1,454       0.27%  △ LOW
+  Quantity                    0       0.00%  ✓ OK
+  InvoiceDate                 0       0.00%  ✓ OK
+  UnitPrice                   0       0.00%  ✓ OK
+  CustomerID            135,080      24.93%  ⚠ HIGH
+  Country                     0       0.00%  ✓ OK
+
+  Key findings:
+  • CustomerID  : 135,080 missing (24.9%) — anonymous transactions
+  • Description : 1,454 missing (0.3%) — product label gaps
+
+=======================================================
+  KPI 2 — ACCURACY
+=======================================================
+  Negative Quantity rows  : 10,624  (returns / cancellations)
+  Zero or negative prices : 2,517  (data entry errors)
+    of which negative     : 2
+  Quantity outliers (±3σ) : 346
+    Min Quantity          : -80,995
+    Max Quantity          : 80,995
+  UnitPrice outliers(±3σ) : 374
+    Max UnitPrice         : 38,970.00
+  Accuracy score          : 99.47%
+
+  Key findings:
+  • 10,624 negative-quantity rows likely represent returns (InvoiceNo starts with 'C')
+  • 2,517 rows with £0 unit price — possible free samples or data errors
+  • 9,288 invoices start with 'C' (confirmed cancellations)
+
+=======================================================
+  KPI 3 — DATA LATENCY
+=======================================================
+  First transaction   : 2010-12-01
+  Last  transaction   : 2011-12-09
+  Total span          : 373 days  (~1.0 years)
+  Age of dataset      : 5242 days since last record
+  Invalid date rows   : 0
+  Future-dated rows   : 0
+  Calendar days total : 374
+  Days with 0 txns    : 69  (weekends / holidays expected)
+
+  Key findings:
+  • Dataset covers 1.0 years of transactions (2010-12 to 2011-12)
+  • 5242 days old — not suitable for real-time analysis without refresh
+  • 69 days have no transactions (expected: weekends/bank holidays)
+
+=======================================================
+  KPI 4 — CONSISTENCY
+=======================================================
+  Exact duplicate rows          : 5,268
+  Invoice+StockCode duplicates  : 10,684
+  'Unspecified' country rows    : 446
+  Standard StockCodes (5-digit) : 536,644
+  Non-standard StockCodes       : 5,265  (e.g. POST, DOT, BANK)
+  StockCodes with >1 Description: 650
+  Consistency score             : 99.03%
+
+  Key findings:
+  • 5,268 fully duplicate rows — should be removed before analysis
+  • 650 StockCodes have inconsistent description labels
+  • Non-standard codes (POST, DOT …) represent postage/bank charges, not products
+
+=======================================================
+  KPI 5 — ERROR RATE
+=======================================================
+  Error type                                   Rows        %
+  ----------------------------------------------------------
+  Missing CustomerID                        135,080   24.93%
+  Missing Description                         1,454    0.27%
+  Negative Quantity                          10,624    1.96%
+  Zero/Neg UnitPrice                          2,517    0.46%
+  Duplicate row                              10,147    1.87%
+  ----------------------------------------------------------
+  Rows with ≥1 error (any of above)         154,026   28.42%
+  Clean rows                                387,883   71.58%
+
+  Key findings:
+  • Only 71.6% of rows are fully clean
+  • Missing CustomerID is the single biggest issue (24.9% of rows)
+
+=======================================================
+  SUMMARY TABLE
+=======================================================
+                       KPI Metric      Value
+           overall_completeness_%    96.8506
+               missing_CustomerID     135080
+              missing_Description       1454
+           negative_quantity_rows      10624
+           zero_or_neg_price_rows       2517
+           quantity_outliers_(3σ)        346
+              price_outliers_(3σ)        374
+                       accuracy_%      99.47
+                       first_date 2010-12-01
+                        last_date 2011-12-09
+                        span_days        373
+                         age_days       5242
+                invalid_date_rows          0
+                future_dated_rows          0
+            zero_transaction_days         69
+             exact_duplicate_rows       5268
+     invoice_stockcode_duplicates      10684
+         unspecified_country_rows        446
+          non_standard_stockcodes       5265
+stockcodes_with_multi_description        650
+                    consistency_%      99.03
+               Missing_CustomerID     135080
+              Missing_Description       1454
+                Negative_Quantity      10624
+               Zero_Neg_UnitPrice       2517
+                    Duplicate_row      10147
+              rows_with_any_error     154026
+                     error_rate_%      28.42
+                     clean_rows_%      71.58
+2026-04-17 10:47:40.652 python[39957:1773458] +[IMKClient subclass]: chose IMKClient_Modern
+2026-04-17 10:47:40.652 python[39957:1773458] +[IMKInputSession subclass]: chose IMKInputSession_Modern
+
+Dashboard saved → online_retail_kpi_dashboard.png
+Heatmap saved → online_retail_missing_heatmap.png
+
+✓ Assignment 2 complete.
+
+
+
+
+==========================================================================================================
+///////////////////////////// TASK 2: ////////////////////////////////////////////////////////////////////
+==========================================================================================================
+
+(base) coolziom2@Mateuszs-MacBook-Pro-2 homework % python task_1.py
+
+Downloading Apple (AAPL)...
+  Saved → stock_data/AAPL_close.csv  (1257 rows)
+
+=======================================================
+  KPI ASSESSMENT — AAPL
+=======================================================
+  Completeness : 100.0%  (missing rows: 0)
+  Accuracy     : 100.0%  (outliers: 0)
+  Data Latency : last=2024-12-30  age=473 days  span=1824 days
+  Consistency  : 100.0%  (dupes: 0, negatives: 0)
+  Error Rate   : 0.0%  (0 total errors)
+  ADF Statistic: -0.6614  p-value: 0.8565
+  Trend: Non-stationary (has trend)
+
+Downloading Microsoft (MSFT)...
+  Saved → stock_data/MSFT_close.csv  (1004 rows)
+
+=======================================================
+  KPI ASSESSMENT — MSFT
+=======================================================
+  Completeness : 100.0%  (missing rows: 0)
+  Accuracy     : 100.0%  (outliers: 0)
+  Data Latency : last=2024-12-30  age=473 days  span=1456 days
+  Consistency  : 100.0%  (dupes: 0, negatives: 0)
+  Error Rate   : 0.0%  (0 total errors)
+  ADF Statistic: -0.9856  p-value: 0.7585
+  Trend: Non-stationary (has trend)
+
+Downloading Google (GOOGL)...
+  Saved → stock_data/GOOGL_close.csv  (752 rows)
+
+=======================================================
+  KPI ASSESSMENT — GOOGL
+=======================================================
+  Completeness : 100.0%  (missing rows: 0)
+  Accuracy     : 100.0%  (outliers: 0)
+  Data Latency : last=2024-12-30  age=473 days  span=1092 days
+  Consistency  : 100.0%  (dupes: 0, negatives: 0)
+  Error Rate   : 0.0%  (0 total errors)
+  ADF Statistic: -0.3301  p-value: 0.9211
+  Trend: Non-stationary (has trend)
+
+Downloading Amazon (AMZN)...
+  Saved → stock_data/AMZN_close.csv  (501 rows)
+
+=======================================================
+  KPI ASSESSMENT — AMZN
+=======================================================
+  Completeness : 100.0%  (missing rows: 0)
+  Accuracy     : 100.0%  (outliers: 0)
+  Data Latency : last=2024-12-30  age=473 days  span=727 days
+  Consistency  : 100.0%  (dupes: 0, negatives: 0)
+  Error Rate   : 0.0%  (0 total errors)
+  ADF Statistic: -0.7853  p-value: 0.8234
+  Trend: Non-stationary (has trend)
+
+Downloading Tesla (TSLA)...
+  Saved → stock_data/TSLA_close.csv  (1509 rows)
+
+=======================================================
+  KPI ASSESSMENT — TSLA
+=======================================================
+  Completeness : 100.0%  (missing rows: 0)
+  Accuracy     : 100.0%  (outliers: 0)
+  Data Latency : last=2024-12-30  age=473 days  span=2189 days
+  Consistency  : 100.0%  (dupes: 0, negatives: 0)
+  Error Rate   : 0.0%  (0 total errors)
+  ADF Statistic: -1.3205  p-value: 0.6198
+  Trend: Non-stationary (has trend)
+2026-04-17 10:59:11.765 python[40311:1783809] +[IMKClient subclass]: chose IMKClient_Modern
+2026-04-17 10:59:11.765 python[40311:1783809] +[IMKInputSession subclass]: chose IMKInputSession_Modern
+
+Plot saved → stock_data/all_stocks_plot.png
+
+README.md saved → stock_data/README.md
+
+All done! Upload the 'stock_data/' folder to GitHub.
